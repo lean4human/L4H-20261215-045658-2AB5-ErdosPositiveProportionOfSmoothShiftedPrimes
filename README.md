@@ -1,3 +1,21 @@
+# Erdős’s positive-proportion conjecture for primes with smooth predecessors
+
+## Original statement
+
+For real numbers $\varepsilon>0$ and $x>1$, let $C_\varepsilon(x)$ count the primes $p<x$ such that every prime divisor $q$ of $p-1$ satisfies $q<p^\varepsilon$.
+Prove or disprove that for each $\varepsilon>0$ there are constants $c_\varepsilon>0$ and $X_\varepsilon>1$ such that for every real $x\ge X_\varepsilon$,
+$$C_\varepsilon(x)>c_\varepsilon\frac{x}{\log x}.$$
+
+## Source or original work
+
+Paul Erdős, Remarks on some problems in number theory, Math. Balkanica 4 (1974), 197–202. Section III, printed page 201, the last sentence of the paragraph on totient fibers.
+
+## Definitions and assumptions
+
+The variables $p$ and $q$ are positive integer primes. The symbol $\log$ denotes the natural logarithm. Both constants may depend on $\varepsilon$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
