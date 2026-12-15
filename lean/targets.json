@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "89d4b8877bec9daffb31a1a35f0c5ad24af589fc8fe715e8cb79621b148d6617",
-      "source": {
-        "revision": "3ecc70f82c18ffebb06362cf0e882ad6c3b6880c",
-        "path": "README.md",
-        "sha256": "4f6e72e0d964a2fbfae6702649f8a6a503033af26c17db92eafb4e53d42eb8a5",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Erdős, Remarks on some problems in number theory, Section III, printed p. 201, final sentence of the paragraph defining the totient fiber size.",
-        "prior_credit": "Paul Erdős stated the positive-proportion conjecture. Theorem 1.2 of OpenAI’s September 2026 paper proves a power-scale lower bound for every fixed positive smoothness exponent. The Poisson–Dirichlet law for prime predecessors yields the full positive-proportion conclusion."
-      },
       "reading": {
         "en": {
           "statement": "For real numbers $\\varepsilon>0$ and $x>1$, let $C_\\varepsilon(x)$ count the primes $p<x$ such that every prime divisor $q$ of $p-1$ satisfies $q<p^\\varepsilon$.\nProve or disprove that for each $\\varepsilon>0$ there are constants $c_\\varepsilon>0$ and $X_\\varepsilon>1$ such that for every real $x\\ge X_\\varepsilon$,\n$$C_\\varepsilon(x)>c_\\varepsilon\\frac{x}{\\log x}.$$",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于平滑移位素数正比例下界的猜想",
           "value": "正比例下界刻画前驱的每个素因子都小于该素数固定次幂的素数有多常见。它保留了埃尔德什为欧拉函数原像数猜想提出的充分条件的计数强度。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "p=x 和 q=p^ε 均排除，x=X 纳入。p=2 时 p−1=1，自然数 1 没有素因子，故该 p 在 2<x 时符合光滑条件。后续定理从 p=3 起分母为正，且其包含 p=x 的计数至多需扣一项。",
+        "correspondence": {
+          "conclusion": "冻结目标要求合格素数的基数严格大于 c·x/log x，log 是自然对数。Lean 将同一不等式写成下界在左、基数在右。",
+          "correspondence": "正文的 p<x、q<p^ε、平移量 p−1、x≥X 与严格计数下界都在冻结 Lean 中逐项出现。管理回读的中英文题面和假设均逐字等于冻结稿相应段落。",
+          "definitions": "计数对象是小于实数 x 的自然数素数 p。每个整除 p−1 的素数 q 都须严格小于 p 的 ε 次方。Lean 用 Set.ncard 计数，再将自然数基数嵌入实数。",
+          "hypotheses": "ε 是任意固定正实数。选取依赖 ε 的 c>0 和 X>1 之后，对所有满足 X≤x 的实数 x 要求该下界。",
+          "reviewer": "site-review-WwuyDoAFg6ArlWkR3ez9m_td3xaRLcj5Qfpz4_1q_9o",
+          "scope": "录入原文的正比例计数命题。原文的欧拉函数原像大小只是提出该命题的动机。后续文献对该计数命题的证明保存在 written-proof 引文。",
+          "source_statement": "保罗·埃尔德什《Remarks on some problems in number theory》，Math. Balkanica 4（1974），第 III 节印刷第 201 页，PDF 第 5 页。目标是以 “This result would follow” 开头的末句中提出的素数计数猜想。"
+        },
+        "dependencies": "Lean 目标从 Mathlib 使用 Nat.Prime、自然数整除、实数幂、Real.log 和 Set.ncard。文献推论使用 OpenAI 预印本第 3 页定理 1.1 的一维边缘、最大分量的连续 Dickman 分布及素数定理。",
+        "domains": "p、q 在自然数上取素数。ε、c、X、x 和幂比较在实数上。基数经自然数到实数的强制转换后参加下界比较。",
+        "evidence": {
+          "audit_sha256": "43b32b337d73563508140a354c464a6a412445b90bea6fab36d597651d692fb1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "57d17e992ba2ef2ea3c57c48bcfc9e5f3774b12053e305ac01f3b000c71fd7af"
+        },
+        "nonvacuity": "任一有限 X 的右侧有任意大的实数 x。此时 x>1 且 log x>0，正的 c 给出正下界。p<x 的自然数集合有限，Set.ncard 取实际有限基数。",
+        "preparer": "site-publication-3ecc70f82c18ffebb06362cf0e882ad6c3b6880c",
+        "reviewer": "site-review-WwuyDoAFg6ArlWkR3ez9m_td3xaRLcj5Qfpz4_1q_9o",
+        "source_sha256": "4f6e72e0d964a2fbfae6702649f8a6a503033af26c17db92eafb4e53d42eb8a5",
+        "target_digest": "89d4b8877bec9daffb31a1a35f0c5ad24af589fc8fe715e8cb79621b148d6617"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős, Remarks on some problems in number theory, Section III, printed p. 201, final sentence of the paragraph defining the totient fiber size.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős stated the positive-proportion conjecture. Theorem 1.2 of OpenAI’s September 2026 paper proves a power-scale lower bound for every fixed positive smoothness exponent. The Poisson–Dirichlet law for prime predecessors yields the full positive-proportion conclusion.",
+        "revision": "3ecc70f82c18ffebb06362cf0e882ad6c3b6880c",
+        "sha256": "4f6e72e0d964a2fbfae6702649f8a6a503033af26c17db92eafb4e53d42eb8a5"
+      },
+      "state": "ready",
+      "target_digest": "89d4b8877bec9daffb31a1a35f0c5ad24af589fc8fe715e8cb79621b148d6617"
     }
   }
 }
