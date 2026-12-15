@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "ε=0 被排除。对任意极小但固定的 ε>0，仍可选到严格介于零与 ε 之间的阈值。",
+      "clause": "fixed-exponent",
+      "conclusion": "Lean 的存在量词为每个正指数提供正系数，保留原文下标 cε 的依赖。",
+      "definitions": "ε 是 p 的平滑指数。c 是素数计数相对 x/log x 的下界系数。",
+      "dependencies": "实数上的序和量词表达固定指数。文献推导对每个指数分别选 Dickman 连续点。",
+      "hypotheses": "仅要求 ε>0。每个固定 ε 可独立选择系数，涵盖 ε 至少为一的情形。",
+      "nonvacuity": "指数域含所有正实数，系数必须严格正，取 c=0 无法满足目标。",
+      "quantifiers": "任取实数 ε>0 后存在实数 c>0，随后才量化截止值 X 与计数点 x。",
+      "scope_and_credit": "该固定指数及正系数来自埃尔德什第 201 页的素数计数句，由后来的定理 1.1 覆盖。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=X 通过 X≤x 纳入。小于 X 的计数点在最终下界的范围之外。",
+      "clause": "eventual-cutoff",
+      "conclusion": "一旦到达 X，严格正比例下界对所有后续实数 x 成立，其中包括 X 本身。",
+      "definitions": "X 是最终成立的起点，x 是运行中的素数截点。固定 X 后，x 仍在实数上变化。",
+      "dependencies": "定理 1.1 的极限明示沿全部实数 x 成立，素数定理也适用于实数截点。",
+      "hypotheses": "1<X 且 X≤x 保证 x>1，从而自然对数有正值并可用作分母。",
+      "nonvacuity": "每个实数 X 的右侧都存在任意大的点，该全称条件不能靠空区间成立。",
+      "quantifiers": "固定 ε 并选定 c>0 之后存在同一个实数 X>1，对每个实数 x≥X 应用结论。",
+      "scope_and_credit": "X>1 把原文的大 x 计数要求写成明确的最终量词，同时保证分母的正性。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=x 严格排除，即使 x 是一个素数。定理的 p≤x 因而至多多计该单项。",
+      "clause": "counted-primes",
+      "conclusion": "Set.ncard 计算 p<x 的合格素数数目。每个合格素数恰计一次。",
+      "definitions": "Nat.Prime p 指自然数素数。将 p 嵌入实数后比较 p<x，基数统计不同的 p。",
+      "dependencies": "Nat.Prime、自然数到实数的转换和 Set.ncard 分别承担判素、截点比较和有限计数。",
+      "hypotheses": "同时要求 p 素且 p<x，随后还要满足全部素因子的平滑性条件。",
+      "nonvacuity": "任何实数 x 下，自然数 p<x 的集合都有有限上界，故基数是普通有限计数。",
+      "quantifiers": "对给定 x，以全部自然数 p 为候选，在集合中对每个 p 分别施加素数和截点条件。",
+      "scope_and_credit": "严格 p<x 直接见埃尔德什原文。等权素数计数来自后续定理 1.1 的样本约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "实数次幂的等号 q=p^ε 被排除。p=2 时 p−1=1，自然数 1 没有任何素因子。",
+      "clause": "strict-smoothness",
+      "conclusion": "每个满足条件的 q 的实数像严格小于 p^ε，等价于要求所有素因子低于该阈值。",
+      "definitions": "p−1 是自然数前驱。因 p≥2，其值与通常的整数减法一致，实数幂的底为 p。",
+      "dependencies": "自然数整除表达素因子，实数幂表达 p^ε。文献推导用 (p−1)^t<p^ε 保证严格性。",
+      "hypotheses": "q 须为素数且整除 p−1。p 是自然数素数，因此 p>1 并且实数底为正。",
+      "nonvacuity": "当 p>2 时 p−1≥2，至少有一个素因子，故平滑条件对实际计数有约束。",
+      "quantifiers": "对已选定的 p，全称遍历自然数 q，并在 q 素且 q 整除 p−1 时施加严格界。",
+      "scope_and_credit": "平移 p−1 和幂的底 p 都依埃尔德什原话，定理 1.1 对 p−1 的归一化经链式不等式转入目标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "计数等于下界时不满足目标。取 α/4 作系数并取更大的 X，即可吸收 p=x 的至多一项。",
+      "clause": "positive-proportion",
+      "conclusion": "Lean 把 c·x/log x 写在小于号左侧。冻结稿的相反书写次序表达同一个严格关系。",
+      "definitions": "将计数基数转换成实数，和 c·x/Real.log x 比较。Real.log 对正实数是自然对数。",
+      "dependencies": "基数有限性保证被比较的是实际计数。定理 1.1、Dickman 正质量和素数定理给所需量级。",
+      "hypotheses": "c>0 且 x≥X>1，所以 c·x/log x 为正，并随 x 增大而趋于无穷。",
+      "nonvacuity": "该下界随 x 增长而无界，要求每个固定指数有正比例的素数满足条件。",
+      "quantifiers": "在 ε、c、X 选定后，对所有实数 x≥X 逐一要求同一系数给出的严格下界。",
+      "scope_and_credit": "正比例下界是埃尔德什提出的完整猜想。完整书面推论来自 OpenAI 的泊松–狄利克雷分布定理。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "57d17e992ba2ef2ea3c57c48bcfc9e5f3774b12053e305ac01f3b000c71fd7af",
+  "repository": "lean4human/L4H-20261215-045658-2AB5-ErdosPositiveProportionOfSmoothShiftedPrimes",
+  "reviewer_operation": "site-review-WwuyDoAFg6ArlWkR3ez9m_td3xaRLcj5Qfpz4_1q_9o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Er74b 印刷第 201 页（PDF 第 5 页）把命题写成每个 ε>0 下，满足 p<x 且 p−1 的每个素因子严格小于 p^ε 的素数个数大于 cε·x/log x。inputs.json 所摘的 “I am certain that this holds for every c < 1” 位于前一句，描述欧拉函数原像的幂次。冻结稿的出处正确指向紧随其后的 “This result would follow”。OpenAI 的《The Poisson–Dirichlet law for prime predecessors》第 3 页定理 1.1 取 k=1。对 3≤p≤x 的素数等权计数，V₁=log P⁺(p−1)/log(p−1) 依分布趋于 PD(1) 的最大分量 L₁。取 t=min(ε/2,1/2)，故 0<t<ε 且 t<1。式 (1.3) 后的连续 Dickman 律给出 α=Pr(L₁≤t)=ρ(1/t)。由初值和延迟微分方程得 uρ(u)=∫_{u−1}^u ρ(s)ds（u≥1），连续性排除首个零点，故 α>0。设 A_t(x) 计入上述样本中 V₁≤t 的素数。由连续点收敛，A_t(x)/(π(x)−1)→α。对每个计入的素数及其任意素因子 q，有 q≤P⁺(p−1)≤(p−1)^t<p^ε。严格截点 p<x 至多损失 p=x 一项，故 Cε(x)≥A_t(x)−1。素数定理给 A_t(x)∼α·x/log x，对所有充分大的实数 x 有 A_t(x)≥(α/2)·x/log x。再取 X>1 使 x≥X 时 x/log x>4/α，便有 Cε(x)>(α/4)·x/log x。通用于全部 ε>0。冻结管理回读已给该文献标记 written-proof。加权膨胀图论文的定理 1.2 单独提供的是 x^(1−o(1)) 量级下界，原档仅将它列作背景。",
+  "source_digest": "4f6e72e0d964a2fbfae6702649f8a6a503033af26c17db92eafb4e53d42eb8a5",
+  "target_id": "proposition"
+}
