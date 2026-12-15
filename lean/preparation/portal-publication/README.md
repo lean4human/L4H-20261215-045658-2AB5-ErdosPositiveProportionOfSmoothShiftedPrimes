@@ -21,3 +21,31 @@ The portal freezes the statement below and registers the exact [Lean target](../
 ## Definitions and assumptions
 
     The variables $p$ and $q$ are positive integer primes. The symbol $\log$ denotes the natural logarithm. Both constants may depend on $\varepsilon$.
+
+## Source attribution
+
+Authors: Paul Erdős
+
+Location: Erdős, Remarks on some problems in number theory, Section III, printed p. 201, final sentence of the paragraph defining the totient fiber size.
+
+Paul Erdős stated the positive-proportion conjecture. Theorem 1.2 of OpenAI’s September 2026 paper proves a power-scale lower bound for every fixed positive smoothness exponent. The Poisson–Dirichlet law for prime predecessors yields the full positive-proportion conclusion.
+
+Previous manuscript commit: `99daa35cf760be7577b86e2c8d38f3938b437064`
+
+## 中文题名
+
+埃尔德什关于平滑移位素数正比例下界的猜想
+
+## 中文题面
+
+给定实数 $\varepsilon>0$ 和 $x>1$，令 $C_\varepsilon(x)$ 为满足下列条件的素数 $p<x$ 的个数。对 $p-1$ 的每个素因子 $q$，都有 $q<p^\varepsilon$。
+证明或否证以下猜想。对每个 $\varepsilon>0$，存在常数 $c_\varepsilon>0$ 和 $X_\varepsilon>1$，使得每个实数 $x\ge X_\varepsilon$ 都满足
+$$C_\varepsilon(x)>c_\varepsilon\frac{x}{\log x}.$$
+
+## 中文假设
+
+$p$ 和 $q$ 都是正整数素数。$\log$ 表示自然对数。两个常数均可依赖于 $\varepsilon$。
+
+## 中文来源说明
+
+保罗·埃尔德什，《关于数论中若干问题的札记》，Math. Balkanica 4（1974），197–202 页。 第 III 节，印刷第 201 页，讨论欧拉函数原像数一段的末句。
