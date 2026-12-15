@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for each $\\varepsilon>0$ there are constants $c_\\varepsilon>0$",
+      "id": "fixed-exponent",
+      "lean_fragment": "∀ ε > (0 : ℝ), ∃ c > (0 : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $X_\\varepsilon>1$ such that for every real $x\\ge X_\\varepsilon$",
+      "id": "eventual-cutoff",
+      "lean_fragment": "∃ X : ℝ, 1 < X ∧\n  ∀ x : ℝ, X ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $C_\\varepsilon(x)$ count the primes $p<x$",
+      "id": "counted-primes",
+      "lean_fragment": "Set.ncard {p : ℕ | Nat.Prime p ∧ (p : ℝ) < x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every prime divisor $q$ of $p-1$ satisfies $q<p^\\varepsilon$",
+      "id": "strict-smoothness",
+      "lean_fragment": "∀ q : ℕ, Nat.Prime q → q ∣ (p - 1) → (q : ℝ) < (p : ℝ) ^ ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$C_\\varepsilon(x)>c_\\varepsilon\\frac{x}{\\log x}.$$",
+      "id": "positive-proportion",
+      "lean_fragment": "c * x / Real.log x <\n      (Set.ncard {p : ℕ | Nat.Prime p ∧ (p : ℝ) < x ∧\n        ∀ q : ℕ, Nat.Prime q → q ∣ (p - 1) → (q : ℝ) < (p : ℝ) ^ ε} : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3ecc70f82c18ffebb06362cf0e882ad6c3b6880c",
+  "reading": {
+    "en": {
+      "contribution": "This entry formalizes Erdős’s prime count with strict inequalities for the prime cutoff and for each prime divisor of the predecessor. It retains the eventual lower bound for each fixed exponent.",
+      "credit": "Paul Erdős proposed the positive-proportion bound in 1974. OpenAI’s companion preprint on weighted dilation graphs gives a power-scale lower bound. Theorem 1.1 of OpenAI’s preprint on the Poisson–Dirichlet law for prime predecessors implies the full positive-proportion bound.",
+      "motivation": "Erdős asked how common primes with smooth predecessors are. A positive fraction at every fixed smoothness exponent gives the strength of the sufficient condition he identified for large totient fibers.",
+      "statement": "For real numbers $\\varepsilon>0$ and $x>1$, let $C_\\varepsilon(x)$ count the primes $p<x$ such that every prime divisor $q$ of $p-1$ satisfies $q<p^\\varepsilon$.\nProve or disprove that for each $\\varepsilon>0$ there are constants $c_\\varepsilon>0$ and $X_\\varepsilon>1$ such that for every real $x\\ge X_\\varepsilon$,\n$$C_\\varepsilon(x)>c_\\varepsilon\\frac{x}{\\log x}.$$",
+      "title": "Erdős’s positive-proportion conjecture for primes with smooth predecessors"
+    },
+    "zh": {
+      "contribution": "本站条目把原题写成闭合的 Lean 命题，保留素数截点和素因子界的严格性，以及对每个固定正指数最终成立的计数下界。",
+      "credit": "保罗·埃尔德什于 1974 年提出正比例下界。OpenAI 的加权膨胀图论文给出幂次趋近于一的下界，其关于素数前驱的泊松–狄利克雷分布的预印本定理 1.1 蕴含完整的正比例下界。",
+      "motivation": "埃尔德什以平滑前驱素数的数量研究欧拉函数的大原像。对任意固定的正指数给出正比例下界，保留了原文所提充分条件的计数强度。",
+      "statement": "给定实数 $\\varepsilon>0$ 和 $x>1$，令 $C_\\varepsilon(x)$ 为满足下列条件的素数 $p<x$ 的个数。对 $p-1$ 的每个素因子 $q$，都有 $q<p^\\varepsilon$。\n证明或否证以下猜想。对每个 $\\varepsilon>0$，存在常数 $c_\\varepsilon>0$ 和 $X_\\varepsilon>1$，使得每个实数 $x\\ge X_\\varepsilon$ 都满足\n$$C_\\varepsilon(x)>c_\\varepsilon\\frac{x}{\\log x}.$$",
+      "title": "埃尔德什关于平滑移位素数正比例下界的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-045658-2AB5-ErdosPositiveProportionOfSmoothShiftedPrimes",
+  "review_scope": {
+    "boundary_cases": "p=x 和 q=p^ε 均排除，x=X 纳入。p=2 时 p−1=1，自然数 1 没有素因子，故该 p 在 2<x 时符合光滑条件。后续定理从 p=3 起分母为正，且其包含 p=x 的计数至多需扣一项。",
+    "correspondence": {
+      "conclusion": "冻结目标要求合格素数的基数严格大于 c·x/log x，log 是自然对数。Lean 将同一不等式写成下界在左、基数在右。",
+      "correspondence": "正文的 p<x、q<p^ε、平移量 p−1、x≥X 与严格计数下界都在冻结 Lean 中逐项出现。管理回读的中英文题面和假设均逐字等于冻结稿相应段落。",
+      "definitions": "计数对象是小于实数 x 的自然数素数 p。每个整除 p−1 的素数 q 都须严格小于 p 的 ε 次方。Lean 用 Set.ncard 计数，再将自然数基数嵌入实数。",
+      "hypotheses": "ε 是任意固定正实数。选取依赖 ε 的 c>0 和 X>1 之后，对所有满足 X≤x 的实数 x 要求该下界。",
+      "reviewer": "site-review-WwuyDoAFg6ArlWkR3ez9m_td3xaRLcj5Qfpz4_1q_9o",
+      "scope": "录入原文的正比例计数命题。原文的欧拉函数原像大小只是提出该命题的动机。后续文献对该计数命题的证明保存在 written-proof 引文。",
+      "source_statement": "保罗·埃尔德什《Remarks on some problems in number theory》，Math. Balkanica 4（1974），第 III 节印刷第 201 页，PDF 第 5 页。目标是以 “This result would follow” 开头的末句中提出的素数计数猜想。"
+    },
+    "dependencies": "Lean 目标从 Mathlib 使用 Nat.Prime、自然数整除、实数幂、Real.log 和 Set.ncard。文献推论使用 OpenAI 预印本第 3 页定理 1.1 的一维边缘、最大分量的连续 Dickman 分布及素数定理。",
+    "domains": "p、q 在自然数上取素数。ε、c、X、x 和幂比较在实数上。基数经自然数到实数的强制转换后参加下界比较。",
+    "nonvacuity": "任一有限 X 的右侧有任意大的实数 x。此时 x>1 且 log x>0，正的 c 给出正下界。p<x 的自然数集合有限，Set.ncard 取实际有限基数。",
+    "preparer": "site-publication-3ecc70f82c18ffebb06362cf0e882ad6c3b6880c",
+    "reviewer": "site-review-WwuyDoAFg6ArlWkR3ez9m_td3xaRLcj5Qfpz4_1q_9o",
+    "source_sha256": "4f6e72e0d964a2fbfae6702649f8a6a503033af26c17db92eafb4e53d42eb8a5",
+    "target_digest": "89d4b8877bec9daffb31a1a35f0c5ad24af589fc8fe715e8cb79621b148d6617"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős, Remarks on some problems in number theory, Section III, printed p. 201, final sentence of the paragraph defining the totient fiber size.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős stated the positive-proportion conjecture. Theorem 1.2 of OpenAI’s September 2026 paper proves a power-scale lower bound for every fixed positive smoothness exponent. The Poisson–Dirichlet law for prime predecessors yields the full positive-proportion conclusion.",
+    "revision": "3ecc70f82c18ffebb06362cf0e882ad6c3b6880c",
+    "sha256": "4f6e72e0d964a2fbfae6702649f8a6a503033af26c17db92eafb4e53d42eb8a5"
+  },
+  "source_digest": "4f6e72e0d964a2fbfae6702649f8a6a503033af26c17db92eafb4e53d42eb8a5",
+  "sources": {
+    "README.md": {
+      "sha256": "4f6e72e0d964a2fbfae6702649f8a6a503033af26c17db92eafb4e53d42eb8a5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ ε > (0 : ℝ), ∃ c > (0 : ℝ), ∃ X : ℝ, 1 < X ∧\n  ∀ x : ℝ, X ≤ x →\n    c * x / Real.log x <\n      (Set.ncard {p : ℕ | Nat.Prime p ∧ (p : ℝ) < x ∧\n        ∀ q : ℕ, Nat.Prime q → q ∣ (p - 1) → (q : ℝ) < (p : ℝ) ^ ε} : ℝ)\n)\n",
+    "state": "preparing",
+    "target_digest": "89d4b8877bec9daffb31a1a35f0c5ad24af589fc8fe715e8cb79621b148d6617"
+  },
+  "target_id": "proposition"
+}
