@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-045658-2AB5-ErdosPositiveProportionOfSmoothShiftedPrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "89d4b8877bec9daffb31a1a35f0c5ad24af589fc8fe715e8cb79621b148d6617",
+      "source": {
+        "revision": "99daa35cf760be7577b86e2c8d38f3938b437064",
+        "path": "README.md",
+        "sha256": "e72ef2869c79b734b3557ab093790fb12e43229dba8876d77713dcb3d7932e27",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős, Remarks on some problems in number theory, Section III, printed p. 201, final sentence of the paragraph defining the totient fiber size.",
+        "prior_credit": "Paul Erdős stated the positive-proportion conjecture. Theorem 1.2 of OpenAI’s September 2026 paper proves a power-scale lower bound for every fixed positive smoothness exponent. The Poisson–Dirichlet law for prime predecessors yields the full positive-proportion conclusion."
+      },
+      "reading": {
+        "en": {
+          "statement": "For real numbers $\\varepsilon>0$ and $x>1$, let $C_\\varepsilon(x)$ count the primes $p<x$ such that every prime divisor $q$ of $p-1$ satisfies $q<p^\\varepsilon$.\nProve or disprove that for each $\\varepsilon>0$ there are constants $c_\\varepsilon>0$ and $X_\\varepsilon>1$ such that for every real $x\\ge X_\\varepsilon$,\n$$C_\\varepsilon(x)>c_\\varepsilon\\frac{x}{\\log x}.$$",
+          "title": "Erdős’s positive-proportion conjecture for primes with smooth predecessors",
+          "value": "A positive proportion bound quantifies how frequently primes have a predecessor whose prime factors are all below a fixed power of the prime. It gives the strength of the sufficient condition Erdős stated for the totient-fiber conjecture."
+        },
+        "zh": {
+          "statement": "给定实数 $\\varepsilon>0$ 和 $x>1$，令 $C_\\varepsilon(x)$ 为满足下列条件的素数 $p<x$ 的个数。对 $p-1$ 的每个素因子 $q$，都有 $q<p^\\varepsilon$。\n证明或否证以下猜想。对每个 $\\varepsilon>0$，存在常数 $c_\\varepsilon>0$ 和 $X_\\varepsilon>1$，使得每个实数 $x\\ge X_\\varepsilon$ 都满足\n$$C_\\varepsilon(x)>c_\\varepsilon\\frac{x}{\\log x}.$$",
+          "title": "埃尔德什关于平滑移位素数正比例下界的猜想",
+          "value": "正比例下界刻画前驱的每个素因子都小于该素数固定次幂的素数有多常见。它保留了埃尔德什为欧拉函数原像数猜想提出的充分条件的计数强度。"
+        }
+      }
+    }
+  }
 }
